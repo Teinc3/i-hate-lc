@@ -3,7 +3,7 @@ class Solution:
         # loop through nums
         curr_number = 0
         curr_count = 0
-        none_count = 0
+        windback = 0
         i = 0
         
         for i in range(len(nums)):
@@ -15,12 +15,8 @@ class Solution:
                 curr_count = 1
             
             if curr_count >= 3:
-                none_count += 1
+                windback += 1
             
-            nums[i] = None
-            nums[i - none_count] = num
-
-        for x in range(none_count):
-            nums.pop()
+            nums[i - windback] = num
         
-        return len(nums)
+        return len(nums) - windback
